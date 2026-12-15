@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VANTA - Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Comfortaa:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-nav">
+    <div class="nav-right">
+      <!-- Корзина -->
+      <a href="cart.html" class="icon-btn" title="Cart" aria-label="Cart">
+        <svg viewBox="0 0 24 24">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+      </a>
+
+      <!-- Язык -->
+      <div class="lang-container">
+        <div class="icon-btn" title="Language" aria-label="Language" tabindex="0">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <div class="lang-dropdown">
+          <a href="#" data-lang="en">English</a>
+          <a href="#" data-lang="ru">Русский</a>
+        </div>
+      </div>
+
+      <!-- Избранное -->
+      <a href="favorites.html" class="fav-nav-btn" title="Favorites">♥</a>
+
+      <!-- Профиль -->
+      <a href="profile.html" class="profile-nav-btn" title="Profile"></a>
+    </div>
+  </header>
+
+  <section class="page">
+    <a href="cart.html" class="back-arrow-btn" aria-label="Back">&#8592;</a>
+
+    <div class="checkout-title-pill">Checkout</div>
+
+    <div class="checkout-items-list" id="checkout-items"></div>
+
+    <form class="checkout-form-box" id="checkout-form">
+      <div class="input-pill checkout-address-pill">
+        <input
+          type="text"
+          name="address"
+          class="checkout-address-input"
+          placeholder="Район, улица, номер дома, подъезд, квартира, этаж"
+          required
+        >
+      </div>
+
+      <div class="input-pill checkout-total-pill">
+        <span class="checkout-total-label">Total Amount:</span>
+        <span id="checkout-total">0 ₸</span>
+      </div>
+
+      <button type="submit" id="place-order-btn" class="btn-pill login-submit-btn checkout-submit-btn">Place Order</button>
+    </form>
+    <div id="order-success" class="order-success-toast" role="status" aria-live="polite"><span class="success-check">✓</span><span>Payment successful!</span></div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

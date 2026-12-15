@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VANTA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Comfortaa:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Верхняя навигация: Корзина, Язык, Избранное, Профиль -->
+  <header class="top-nav">
+    <div class="nav-right">
+      <!-- Корзина -->
+      <a href="cart.html" class="icon-btn" title="Cart" aria-label="Cart">
+        <svg viewBox="0 0 24 24">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+      </a>
+
+      <!-- Смена языка (Глобус) -->
+      <div class="lang-container">
+        <div class="icon-btn" title="Language" aria-label="Language" tabindex="0">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <div class="lang-dropdown">
+          <a href="#" data-lang="en">English</a>
+          <a href="#" data-lang="ru">Русский</a>
+        </div>
+      </div>
+
+      <!-- Избранное -->
+      <a href="favorites.html" class="fav-nav-btn" title="Favorites">♥</a>
+
+      <!-- Профиль -->
+      <a href="profile.html" class="profile-nav-btn" title="Profile"></a>
+    </div>
+  </header>
+
+  <!-- Центральный блок -->
+  <main class="page">
+    <div class="logo-box">
+      <h1>VANTA</h1>
+    </div>
+
+<div class="categories">
+      <!-- Категория 1: Clothings -->
+      <a href="clothings.html" class="category-card">
+        <div class="cat-circle">
+          <span class="cat-img cat-img-clothing" role="img" aria-label="Clothings"></span>
+        </div>
+        <div class="cat-btn">Clothings</div>
+      </a>
+
+      <!-- Категория 2: Beauty -->
+      <a href="beauty.html" class="category-card">
+        <div class="cat-circle">
+          <span class="cat-img cat-img-beauty" role="img" aria-label="Beauty"></span>
+        </div>
+        <div class="cat-btn">Beauty</div>
+      </a>
+
+      <!-- Категория 3: Accessories -->
+      <a href="accessories.html" class="category-card">
+        <div class="cat-circle">
+          <span class="cat-img cat-img-accessories" role="img" aria-label="Accessories"></span>
+        </div>
+        <div class="cat-btn">Accessories</div>
+      </a>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

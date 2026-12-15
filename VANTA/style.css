@@ -1,0 +1,1030 @@
+/* ================= БАЗОВЫЕ СТИЛИ ================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #78bd7d;
+  font-family: 'Comfortaa', sans-serif;
+  min-height: 100vh;
+  color: #000000;
+}
+
+/* ================= ШАПКА ================= */
+.top-nav {
+  width: 100%;
+  padding: 24px 48px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-direction: row;
+  gap: 16px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 16px;
+}
+
+.icon-btn,
+.fav-nav-btn,
+.profile-nav-btn {
+  position: static;
+  width: 54px;
+  height: 54px;
+  background-color: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #000000;
+  font-size: 26px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn svg,
+.top-icon-btn svg,
+.fav-nav-btn svg {
+  width: 26px;
+  height: 26px;
+  stroke: #000000;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-btn:hover {
+  transform: scale(1.08);
+  background-color: #f0f0f0;
+}
+
+.fav-nav-btn:hover {
+  transform: scale(1.08);
+  background-color: #fff5f5;
+  color: #e53e3e;
+}
+
+.fav-nav-btn:hover svg {
+  stroke: #e53e3e;
+}
+
+.fav-nav-btn svg {
+  width: 26px;
+  height: 26px;
+  stroke: #000000;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Кнопка профиля с картинкой внутри контура */
+.profile-nav-btn {
+  background-image: url("images/girl-vanta-site.jpeg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  color: transparent;
+  font-size: 0;
+}
+
+.profile-nav-btn svg {
+  display: none;
+}
+
+.profile-nav-btn:hover {
+  transform: scale(1.08);
+}
+
+/* Выпадающее меню языка с единым шрифтом */
+.lang-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Невидимый мостик между кнопкой и выпадающим списком, чтобы наводка не срывалась */
+.lang-container::after {
+  content: "";
+  position: absolute;
+  top: 48px;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: transparent;
+}
+
+.lang-dropdown {
+  display: none;
+  position: absolute;
+  top: 56px;
+  right: 0;
+  background-color: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 18px;
+  padding: 8px 12px;
+  min-width: 145px;
+  z-index: 30;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lang-container:hover .lang-dropdown,
+.lang-container:focus-within .lang-dropdown,
+.lang-dropdown:hover {
+  display: flex;
+}
+
+.lang-dropdown a {
+  text-decoration: none;
+  color: #000000;
+  font-family: 'Comfortaa', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 10px;
+  display: block;
+}
+
+.lang-dropdown a:hover {
+  background-color: #e8e8e8;
+}
+
+/* ================= ОСНОВНОЙ КОНТЕЙНЕР СТРАНИЦЫ ================= */
+.page {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 10px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.back-arrow-btn {
+  position: absolute;
+  top: 10px;
+  left: 24px;
+  width: 54px;
+  height: 54px;
+  background-color: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #000000;
+  font-size: 30px;
+  font-weight: 700;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.back-arrow-btn:hover {
+  transform: scale(1.08);
+  background-color: #f0f0f0;
+}
+
+/* ================= ГЛАВНАЯ СТРАНИЦА: КАТЕГОРИИ ================= */
+.logo-box {
+  background-color: #ffffff;
+  border: 3.5px solid #000000;
+  border-radius: 60px;
+  padding: 18px 85px;
+  margin-bottom: 55px;
+}
+
+.logo-box h1 {
+  font-family: 'Caveat', cursive;
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #000000;
+  line-height: 1;
+}
+
+.categories {
+  display: flex;
+  gap: 45px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-decoration: none;
+  color: #000000;
+  transition: transform 0.2s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+}
+
+.cat-circle {
+  width: 145px;
+  height: 145px;
+  background-color: #ffffff;
+  border: 3.5px solid #000000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-circle svg {
+  width: 72px;
+  height: 72px;
+  stroke: #000000;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cat-btn {
+  width: 210px;
+  padding: 16px 24px;
+  background-color: #e8e8e8;
+  border: 3.5px solid #000000;
+  border-radius: 45px;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 32px;
+  font-weight: 700;
+  color: #000000;
+  transition: background-color 0.2s ease;
+}
+
+.category-card:hover .cat-btn {
+  background-color: #ffffff;
+}
+
+.cat-img {
+  display: block;
+  width: 55px;
+  height: 55px;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.cat-img-clothing {
+  background-image: url("images/tshirt.png");
+}
+
+.cat-img-beauty {
+  background-image: url("images/beauty-and-care.png");
+}
+
+.cat-img-accessories {
+  background-image: url("images/bag-acc.png");
+}
+
+/* ================= ЗАГОЛОВКИ КАТЕГОРИЙ И КОРЗИНЫ ================= */
+.cart-title-pill {
+  background-color: #ffffff;
+  border: 3.5px solid #000000;
+  border-radius: 50px;
+  padding: 14px 64px;
+  font-family: 'Caveat', cursive;
+  font-size: 46px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 36px;
+  line-height: 1.1;
+}
+
+/* ================= СЕТКА И КАРТОЧКИ ТОВАРОВ ================= */
+.cart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 280px);
+  gap: 28px;
+  justify-content: center;
+}
+
+.cart-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 3.5px solid #000000;
+  border-radius: 32px;
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fav-checkbox,
+.cart-checkbox {
+  display: none;
+}
+
+.fav-heart-label {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #bdbdbd;
+  user-select: none;
+  transition: color 0.2s ease, transform 0.15s ease;
+  z-index: 5;
+  line-height: 1;
+}
+
+.fav-heart-label svg {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  fill: none;
+}
+
+.fav-heart-label:hover {
+  transform: scale(1.18);
+  color: #e53e3e;
+}
+
+.fav-checkbox:checked + .fav-heart-label {
+  color: #e53e3e;
+}
+
+.fav-checkbox:checked + .fav-heart-label svg {
+  fill: #e53e3e;
+  stroke: #e53e3e;
+}
+
+.cart-add-label {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-size: 26px;
+  cursor: pointer;
+  color: #777777;
+  user-select: none;
+  transition: color 0.2s ease, transform 0.15s ease;
+  z-index: 5;
+  line-height: 1;
+}
+
+.cart-add-label svg {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cart-add-label:hover {
+  transform: scale(1.18);
+  color: #000000;
+}
+
+.cart-checkbox:checked + .cart-add-label {
+  color: #000000;
+  transform: scale(1.1);
+}
+
+.card-remove-btn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: #000000;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 5;
+}
+
+.card-line {
+  width: 100%;
+  height: 3px;
+  background-color: #000000;
+  margin-top: 34px;
+  margin-bottom: 24px;
+}
+
+.t-shirt-center {
+  width: 74px;
+  height: 74px;
+  margin-bottom: 24px;
+  background-color: #000000;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Реальные фото товаров в карточках: единый размер и скругление без маски */
+.t-shirt-center:has(.card-product-img) {
+  width: 145px;
+  height: 145px;
+  margin: 6px auto 18px;
+  background-color: transparent;
+  -webkit-mask: none;
+  mask: none;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.t-shirt-center .card-product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 16px;
+  display: block;
+}
+
+.card-title-text {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: #e8e8e8;
+  border: 3px solid #000000;
+  border-radius: 35px;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 30px;
+  font-weight: 700;
+  color: #000000;
+  line-height: 1.1;
+}
+
+.product-price {
+  width: 100%;
+  margin-top: 8px;
+  color: #000000;
+  font-family: 'Comfortaa', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.checkout-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 28px;
+}
+
+.cart-total-pill {
+  width: 100%;
+  max-width: 616px;
+  margin: 28px auto 0;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 26px;
+  font-family: 'Caveat', cursive;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.cart-item-price {
+  width: 100%;
+  margin-top: 8px;
+  color: #000000;
+  font-family: 'Comfortaa', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.checkout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 52px;
+  background-color: #e8e8e8;
+  border: 3.5px solid #000000;
+  border-radius: 45px;
+  color: #000000;
+  text-decoration: none;
+  font-family: 'Caveat', cursive;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.checkout-btn:hover {
+  background-color: #ffffff;
+  transform: scale(1.04);
+}
+
+/* ================= СТРАНИЦА CHECKOUT ================= */
+.checkout-title-pill {
+  background-color: #ffffff;
+  border: 3.5px solid #000000;
+  border-radius: 50px;
+  padding: 12px 70px;
+  margin: 10px auto 36px;
+  width: fit-content;
+  font-family: 'Caveat', cursive;
+  font-size: 46px;
+  font-weight: 700;
+  color: #000000;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.checkout-items-list {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.checkout-item-card {
+  background-color: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 28px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.item-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.item-thumb {
+  width: 54px;
+  height: 54px;
+  background-image: url('images/tshirt.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #e8e8e8;
+  border: 2.5px solid #000000;
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+.item-name {
+  font-family: 'Caveat', cursive;
+  font-size: 28px;
+  font-weight: 700;
+  color: #000000;
+  line-height: 1.1;
+}
+
+.item-price-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.item-price {
+  font-family: 'Comfortaa', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.remove-btn {
+  width: 34px;
+  height: 34px;
+  background-color: #ffffff;
+  border: 2.5px solid #000000;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 700;
+  color: #000000;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.remove-btn:hover {
+  background-color: #e8e8e8;
+}
+
+.checkout-form-box {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 26px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.checkout-address-pill {
+  width: 100%;
+  padding: 10px 16px;
+  background-color: #ffffff;
+  border: 2.5px solid #000000;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.checkout-address-input {
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'Comfortaa', sans-serif;
+  font-size: 14px;
+  color: #000000;
+}
+
+.checkout-total-pill {
+  width: 100%;
+  padding: 10px 20px;
+  background-color: #e8e8e8;
+  border: 2.5px solid #000000;
+  border-radius: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Caveat', cursive;
+  font-size: 26px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.checkout-submit-btn {
+  width: 100%;
+  padding: 10px 24px;
+  background-color: #e8e8e8;
+  border: 3px solid #000000;
+  border-radius: 35px;
+  font-family: 'Caveat', cursive;
+  font-size: 28px;
+  font-weight: 700;
+  color: #000000;
+  cursor: pointer;
+}
+
+.checkout-submit-btn:hover {
+  background-color: #ffffff;
+}
+
+.order-success-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  padding: 14px 24px;
+  border: 3px solid #000000;
+  border-radius: 28px;
+  background: #ffffff;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -24px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.order-success-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.success-check {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #78bd7d;
+  font-size: 22px;
+}
+
+.profile-phone-input {
+  min-width: 0;
+  width: 55%;
+  border: 0;
+  background: transparent;
+  text-align: right;
+  font: inherit;
+}
+
+.profile-save-btn {
+  width: 100%;
+  padding: 10px 20px;
+  border: 2.5px solid #000;
+  border-radius: 24px;
+  background: #e8e8e8;
+  font: 700 24px 'Caveat', cursive;
+  cursor: pointer;
+}
+
+.profile-saved-message {
+  min-height: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ================= СТРАНИЦА PROFILE ================= */
+.profile-card {
+  width: 100%;
+  max-width: 480px;
+  background-color: #ffffff;
+  border: 3.5px solid #000000;
+  border-radius: 30px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  background-color: #ffffff;
+  background-image: url("images/girl-vanta-site.jpeg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border: 3.5px solid #000000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: 0;
+}
+
+.avatar-wrap svg {
+  display: none;
+}
+
+.avatar-edit-btn {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 34px;
+  height: 34px;
+  background-color: #ffffff;
+  border: 2.5px solid #000000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #000000;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.profile-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-field-pill {
+  width: 100%;
+  padding: 12px 18px;
+  background-color: #ffffff;
+  border: 2.5px solid #000000;
+  border-radius: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.field-label {
+  font-weight: 700;
+  color: #000000;
+}
+
+.field-value {
+  color: #000000;
+}
+
+.profile-actions-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.action-item-btn {
+  width: 100%;
+  padding: 12px 22px;
+  background-color: #e8e8e8;
+  border: 3px solid #000000;
+  border-radius: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: #000000;
+  font-family: 'Caveat', cursive;
+  font-size: 26px;
+  font-weight: 700;
+  transition: background-color 0.15s ease;
+}
+
+.action-item-btn:hover {
+  background-color: #ffffff;
+}
+
+.action-item-btn svg {
+  width: 24px;
+  height: 24px;
+  stroke: #000000;
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.logout-btn {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 22px;
+  padding: 12px 28px;
+  background-color: #e8e8e8;
+  border: 3.5px solid #000000;
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #000000;
+  font-family: 'Caveat', cursive;
+  font-size: 30px;
+  font-weight: 700;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.logout-btn:hover {
+  background-color: #ffffff;
+  transform: scale(1.03);
+}
+
+/* ================= СТРАНИЦА ВХОДА И РЕГИСТРАЦИИ ================= */
+.page .logo-box {
+  font-family: 'Caveat', cursive;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  color: #000000;
+  padding: 14px 72px;
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.subtitle-pill {
+  background-color: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 40px;
+  padding: 10px 36px;
+  margin: 0 auto 24px;
+  width: fit-content;
+  font-family: 'Caveat', cursive;
+  font-size: 30px;
+  font-weight: 700;
+  color: #000000;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.input-pill {
+  width: 100%;
+  background-color: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 35px;
+  padding: 4px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Comfortaa', sans-serif;
+  font-size: 14px;
+}
+
+.input-pill input {
+  width: 100%;
+  padding: 10px 6px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'Comfortaa', sans-serif;
+  font-size: 15px;
+  color: #000000;
+}
+
+.btn-pill {
+  width: 100%;
+  padding: 12px 24px;
+  background-color: #e8e8e8;
+  border: 3.5px solid #000000;
+  border-radius: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #000000;
+  font-family: 'Caveat', cursive;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-pill:hover {
+  background-color: #ffffff;
+  transform: scale(1.02);
+}
+
+.login-submit-btn {
+  width: 100%;
+  padding: 10px 24px;
+  font-size: 28px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.signup-text {
+  margin-top: 8px;
+  font-family: 'Comfortaa', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #000000;
+  text-align: center;
+}
+
+.signup-text a {
+  color: #000000;
+  text-decoration: underline;
+}
+/* Фокус на пудру на странице Beauty & Care */
+.t-shirt-center .card-product-img[src*="mascara-beauty.jpg"],
+.t-shirt-center .card-product-img[src*="powder-beauty.jpg"] {
+  object-position: center 88%;
+  transform: scale(1.18);
+  transform-origin: center 88%;
+}
